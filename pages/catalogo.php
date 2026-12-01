@@ -73,7 +73,7 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <p>
                                 R$ <?= number_format($livro['preco'], 2, ',', '.') ?>
                             </p>
-                            <a class="link tertiary" href="livro.php?id=<?= $livro['id_livro'] ?>">
+                            <a class="link tertiary abrir_modal_livro" href="livro.php?id=<?= $livro['id_livro'] ?>">
                                 <p>Ver livro</p>
                                 <span>→</span>
                             </a>
@@ -112,6 +112,17 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </section>
     </main>
 
+    <dialog id="modal_livro">
+        <button type="button" id="fechar_modal">
+            &times;
+        </button>
+        <div id="conteudo_livro">
+            <p>Carregando informações do livro...</p>
+        </div>
+    </dialog>
+
     <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+
+    <script src="../assets/js/script.js"></script>
 </body>
 </html>
