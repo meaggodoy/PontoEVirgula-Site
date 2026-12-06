@@ -1,20 +1,44 @@
 <?php
 require_once __DIR__ . '/../includes/conexao.php';
 
+$busca = trim($_GET['busca_cafe'] ?? '');
+
+$where = "WHERE ativo = 1";
+
+if ($busca !== '') {
+    $where .= " AND (
+        nome LIKE :nome
+        OR categoria LIKE :categoria
+        OR descricao LIKE :descricao
+    )";
+}
+
 $sql = "SELECT id_cafe, nome, descricao, categoria, preco, imagem
         FROM cafe
-        WHERE ativo = 1
+        $where
         ORDER BY nome ASC";
 
-$stmt = $pdo->query($sql);
+$stmt = $pdo->prepare($sql);
+
+if ($busca !== '') {
+    $stmt->bindValue(':nome', "%$busca%");
+    $stmt->bindValue(':categoria', "%$busca%");
+    $stmt->bindValue(':descricao', "%$busca%");
+}
+
+$stmt->execute();
+
 $cafes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$totalCafe = count($cafes);
 
 $categorias = array_unique(array_column($cafes, 'categoria'));
 
-$sqlVariacao = "SELECT id_variacao, id_cafe, quantidade, unidade_medida, ajuste_preco
-        FROM variacao_cafe
-        WHERE ativo = 1
-        ORDER BY quantidade ASC";
+$sqlVariacao = "SELECT id_variacao, id_cafe, quantidade,
+                       unidade_medida, ajuste_preco
+                FROM variacao_cafe
+                WHERE ativo = 1
+                ORDER BY quantidade ASC";
 
 $stmtVariacao = $pdo->query($sqlVariacao);
 $variacoes = $stmtVariacao->fetchAll(PDO::FETCH_ASSOC);
@@ -37,14 +61,33 @@ $variacoes = $stmtVariacao->fetchAll(PDO::FETCH_ASSOC);
             <p>Pausas que combinam com boas histórias.</p>
 
             <article class="article_form catalogo">
-                <form action="" class="section_form catalogo">
-                    <input class="input_form" type="text" id="busca_livro" name="busca_livro" placeholder="Buscar por produto ou categoria..">
+                <form action="" method="GET" class="section_form catalogo">
+                    <input class="input_form" type="text" id="busca_cafe" name="busca_cafe" placeholder="Buscar por produto ou categoria.." value="<?= htmlspecialchars($busca) ?>">
                     <button class="button quaternary">Buscar</button>
                 </form>
             </article>
         </section>
 
         <section class="section_cafe catalogo">
+            <?php if ($busca !== ''): ?>
+                <div class="resultado_busca">
+                    <p>
+                        <?= $totalCafe ?> produto(s) encontrado(s)
+                        para "<?= htmlspecialchars($busca) ?>".
+                    </p>
+                    <a class="link tertiary" href="?">
+                        Limpar busca
+                    </a>
+                </div>
+            <?php endif; ?>
+            <?php if (empty($cafes)): ?>
+                <div class="busca_vazia">
+                    <h2 class="fonte_titulo">
+                        Nenhum produto encontrado
+                    </h2>
+                    <p>Experimente pesquisar por outro termo.</p>
+                </div>
+            <?php endif; ?>
             <?php foreach ($categorias as $categoria): ?>
                 <h2 class="fonte_titulo">
                     <?= htmlspecialchars($categoria) ?>

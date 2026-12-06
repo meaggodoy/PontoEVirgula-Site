@@ -723,7 +723,7 @@ main {
     margin-bottom: 2em;
 }
 
-.section_cafe.catalogo h2 {
+.section_cafe.catalogo > h2 {
     color: #67343A;
     border-bottom: 1px solid #67343A;
     padding-bottom: 0.5em;
@@ -1012,4 +1012,35 @@ main {
 
 .modal_adicionar_cafe:hover {
     background-color: #302622;
+}
+
+.resultado_busca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    margin: 0 auto;
+    padding: 1em 0;
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #67343A;
+    color: #67343A;
+    font-size: 0.9em;
+}
+
+.resultado_busca p, .resultado_busca .link {
+    margin: 0;
+    padding: 0;
+}
+
+.busca_vazia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+
+    padding: 4em 2em;
+    text-align: center;
+    color: #67343A;
 }
