@@ -16,10 +16,12 @@
                 <li><a href="/PontoEVirgula-Site/pages/encontros.php">ENCONTROS</a></li>
                 <li><a href="/PontoEVirgula-Site/pages/sobre_nos.php">SOBRE NÓS</a></li>
             </ul>
-            <button class="button primary">
-                <img src="/PontoEVirgula-Site/assets/img/user.png" alt="">
-                <p>Entrar</p>
-            </button>
+            <a href="/PontoEVirgula-Site/pages/sacola.php">
+                <button class="button primary">
+                    <img src="/PontoEVirgula-Site/assets/img/shopping.png" alt="">
+                    <p>Sacola</p>
+                </button>
+            </a>
         </nav>
     </header>
 </body>

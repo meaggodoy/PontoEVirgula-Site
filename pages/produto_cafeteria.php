@@ -66,7 +66,9 @@ $variacoes = $stmtVariacoes->fetchAll(PDO::FETCH_ASSOC);
                         <?= htmlspecialchars($variacao['quantidade']) ?> 
                         <?= htmlspecialchars($variacao['unidade_medida']) ?> 
                     </span>
-                    <span>R$ <?= number_format($cafe['preco'], 2, ',', '.') ?></span>
+                    <span>
+                        R$ <?= number_format($cafe['preco'] + $variacao['ajuste_preco'], 2, ',', '.') ?>
+                    </span>
                 </label>
             <?php endforeach; ?>
             <?php if (empty($variacoes)): ?>

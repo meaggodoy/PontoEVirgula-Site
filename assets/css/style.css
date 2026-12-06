@@ -1044,3 +1044,231 @@ main {
     text-align: center;
     color: #67343A;
 }
+
+.section_sacola {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 4em;
+
+    padding: 2em 5em 5em;
+    box-sizing: border-box;
+    color: #302622;
+}
+
+.sacola_produtos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+
+.sacola_titulo_produtos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #67343A;
+    padding-bottom: 1em;
+    color: #67343A;
+}
+
+.sacola_item {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1.5em;
+
+    border-bottom: 1px solid #b99a83;
+    padding-bottom: 1.5em;
+}
+
+.sacola_item_imagem img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    display: block;
+}
+
+.sacola_item_info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.sacola_item_info p,
+.sacola_item_info h3,
+.sacola_item_subtotal p,
+.sacola_item_subtotal h3 {
+    margin: 0;
+}
+
+.sacola_item_tipo {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.7em;
+    color: #67343A;
+}
+
+.sacola_item_info h3 {
+    font-size: 1.5em;
+    color: #67343A;
+}
+
+.sacola_item_detalhe {
+    font-size: 0.85em;
+    color: #79513b;
+}
+
+.sacola_item_preco {
+    font-size: 0.9em;
+}
+
+.sacola_item_subtotal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    text-align: right;
+    color: #67343A;
+}
+
+.sacola_item_subtotal p {
+    font-size: 0.75em;
+}
+
+.sacola_item_acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1em;
+    margin-top: 0.5em;
+}
+
+.sacola_controle_quantidade {
+    display: flex;
+    align-items: center;
+    border: 1px solid #67343A;
+}
+
+.sacola_controle_quantidade button {
+    width: 32px;
+    height: 32px;
+
+    background: transparent;
+    border: none;
+    color: #67343A;
+    cursor: pointer;
+}
+
+.sacola_controle_quantidade button:hover {
+    background-color: #e2c4b2;
+}
+
+.sacola_quantidade {
+    width: 35px;
+    height: 32px;
+
+    background: transparent;
+    border: none;
+    text-align: center;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.sacola_quantidade::-webkit-inner-spin-button,
+.sacola_quantidade::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.sacola_remover {
+    background: transparent;
+    border: none;
+    color: #67343A;
+    text-decoration: underline;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+.sacola_resumo {
+    position: sticky;
+    top: 2em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+
+    background-color: #e2c4b2;
+    padding: 2em;
+    box-sizing: border-box;
+}
+
+.sacola_resumo h2 {
+    color: #67343A;
+    margin: 0;
+}
+
+.sacola_resumo_valores {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    border-top: 1px solid #67343A;
+    border-bottom: 1px solid #67343A;
+    padding: 1.5em 0;
+}
+
+.sacola_resumo_valores div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.sacola_resumo_valores p {
+    margin: 0;
+}
+
+.sacola_total {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.sacola_total h2 {
+    font-size: 2em;
+}
+
+.sacola_finalizar {
+    width: 100%;
+    padding: 1em;
+
+    background-color: #67343A;
+    color: #f3e7d2;
+    border: none;
+    cursor: pointer;
+}
+
+.sacola_finalizar:hover {
+    background-color: #302622;
+}
+
+.sacola_vazia {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5em;
+
+    padding: 5em 2em;
+    color: #67343A;
+    text-align: center;
+}
+
+.sacola_controle_quantidade button:disabled, .sacola_remover:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.sacola_controle_quantidade button:disabled:hover {
+    background-color: transparent;
+}
