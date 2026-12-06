@@ -27,8 +27,8 @@ if (!$livro) {
 
         <div class="modal_livro_capa_wrap">
             <img class="modal_livro_capa"
-                 src="<?= htmlspecialchars($livro['capa']) ?>"
-                 alt="Capa de <?= htmlspecialchars($livro['titulo']) ?>">
+                src="<?= htmlspecialchars($livro['capa']) ?>"
+                alt="Capa de <?= htmlspecialchars($livro['titulo']) ?>">
         </div>
 
         <article class="modal_livro_info">
@@ -52,10 +52,17 @@ if (!$livro) {
                 <p class="modal_livro_status disponivel">Disponível em estoque</p>
 
                 <div class="modal_livro_acoes">
-                    <input type="number" name="quantidade" min="1" value="1" class="modal_livro_qtd">
-
-                    <button type="button" class="button quaternary modal_livro_btn">
-                        <img src="/PontoEVirgula-Site/assets/img/shopping.png" alt="">
+                    <div class="modal_livro_quantidade">
+                        <p>Quantidade</p>
+                        <input type="number"
+                            name="quantidade"
+                            min="1"
+                            value="1"
+                            class="modal_livro_qtd">
+                    </div>
+                    <button type="button" class="button modal_livro_btn">
+                        <img src="/PontoEVirgula-Site/assets/img/shopping.png"
+                            alt="">
                         <span>Adicionar à sacola</span>
                     </button>
                 </div>

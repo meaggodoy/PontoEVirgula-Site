@@ -49,7 +49,7 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             <article class="article_form catalogo">
                 <form action="" class="section_form catalogo">
-                    <input class="input_form" type="email" id="email_carta" name="email_carta" placeholder="Buscar por título, autor ou palavra-chave..">
+                    <input class="input_form" type="text" id="busca_livro" name="busca_livro" placeholder="Buscar por título, autor ou palavra-chave..">
                     <button class="button quaternary">Buscar</button>
                 </form>
             </article>

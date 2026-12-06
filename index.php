@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/conexao.php';
 $sql = "SELECT id_livro, titulo, autor, preco, capa
         FROM livros
         WHERE destaque = 1 AND ativo = 1
-        LIMIT 4";
+        LIMIT 6";
 
 $stmt = $pdo->query($sql);
 $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
