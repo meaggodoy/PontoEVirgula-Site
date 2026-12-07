@@ -92,6 +92,7 @@ $variacoes = $stmtVariacoes->fetchAll(PDO::FETCH_ASSOC);
             <p>Subtotal</p>
             <h3 id="subtotal_cafe">R$ <?= number_format($cafe['preco'], 2, ',', '.') ?></h3>
         </div>
+        <p class="mensagem_erro" role="alert" hidden></p>
         <button type="button"
                 class="button modal_adicionar_cafe"
                 id="confirmar_cafe"

@@ -52,6 +52,7 @@ if (!$livro) {
                             value="1"
                             class="modal_livro_qtd">
                     </div>
+                    <p class="mensagem_erro" role="alert" hidden></p>
                     <button type="button"
                             class="button modal_livro_btn"
                             data-id="<?= $livro['id_livro'] ?>"

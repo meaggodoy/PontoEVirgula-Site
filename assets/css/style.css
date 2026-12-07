@@ -119,6 +119,37 @@ main {
     }
 }
 
+.mensagem_erro {
+    background-color: #ecd3c9;
+    color: #67343A;
+
+    border: 1px solid #8A4939;
+    border-left: 4px solid #8A4939;
+    border-radius: 3px;
+
+    padding: 0.8em 1em;
+    font-size: 0.85em;
+    line-height: 1.5;
+
+    animation: aparecerMensagem 0.3s ease;
+}
+
+.mensagem_erro[hidden] {
+    display: none;
+}
+
+@keyframes aparecerMensagem {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .toast {
     position: fixed;
     top: 1.5em;
