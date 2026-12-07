@@ -337,3 +337,33 @@ function inicializarSacola() {
 if (document.querySelector('.section_sacola')) {
     inicializarSacola();
 }
+
+//Finalizar pedido
+const btnFinalizar = document.querySelector('.sacola_finalizar');
+
+if (btnFinalizar) {
+    btnFinalizar.addEventListener('click', async () => {
+
+        if (!confirm('Deseja confirmar seu pedido?')) {
+            return;
+        }
+
+        btnFinalizar.disabled = true;
+
+        try {
+            const resposta = await fetch('/PontoEVirgula-Site/actions/finalizar_pedido.php', {method: 'POST'});
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.sucesso) {
+                throw new Error(resultado.mensagem);
+            }
+            
+            window.location.href ='/PontoEVirgula-Site/pages/pedido_confirmado.php';
+        } catch (erro) {
+            console.error(erro);
+            alert(erro.message);
+
+            btnFinalizar.disabled = false;
+        }
+    });
+}
