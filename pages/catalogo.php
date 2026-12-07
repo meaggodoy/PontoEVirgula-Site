@@ -161,7 +161,7 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </section>
     </main>
 
-    <dialog id="modal_livro">
+    <dialog id="modal_confirmacao" aria-labelledby="confirmacao_titulo" aria-describedby="confirmacao_mensagem">
         <button type="button" id="fechar_modal">
             &times;
         </button>

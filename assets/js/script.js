@@ -1,3 +1,17 @@
+const paginaAtual = window.location.pathname;
+const linksHeader = document.querySelectorAll('.header_nav_ul a[href]');
+
+linksHeader.forEach(link => {
+
+    const caminhoLink = new URL(link.href).pathname;
+
+    if (caminhoLink === paginaAtual) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+    }
+
+});
+
 //Livro
 const modal = document.getElementById("modal_livro");
 const fecharModal = document.getElementById("fechar_modal");
@@ -63,11 +77,11 @@ function inicializarModalLivro() {
             const resultado = await adicionarSacola(
                 tipo, id, qtd
             );
-            alert(resultado.mensagem);
             modal.close();
+            mostrarToast('Livro adicionado!', 'Sua próxima leitura está na sacola.', 'sucesso');
         } catch (erro) {
             console.error(erro);
-            alert(erro.message);
+            mostrarToast('Não foi possível adicionar', erro.message, 'erro');
         } finally {
             btnAdicionar.disabled = false;
         }
@@ -174,12 +188,11 @@ function inicializarModalCafe() {
             const resultado = await adicionarSacola(
                 'cafe', id, qtd
             );
-
-            alert(resultado.mensagem);
             modalCafe.close();
+            mostrarToast('Produto adicionado!', 'Mais uma escolha para a sua pausa.', 'sucesso');
         } catch (erro) {
             console.error(erro);
-            alert(erro.message);
+            mostrarToast('Não foi possível adicionar', erro.message, 'erro');
         } finally {
             btnAdicionar.disabled = false;
         }
@@ -312,9 +325,10 @@ function inicializarSacola() {
 
         btnRemover.addEventListener('click', async () => {
 
-            if (!confirm('Deseja remover este produto da sacola?')) {
-                return;
-            }
+        const confirmado = await mostrarConfirmacao('Remover este produto?', 'Este item será retirado da sua sacola. Você poderá adicioná-lo novamente quando quiser.', 'Remover');
+        if (!confirmado) {
+            return;
+        }
 
             btnRemover.disabled = true;
             btnAumentar.disabled = true;
@@ -344,7 +358,9 @@ const btnFinalizar = document.querySelector('.sacola_finalizar');
 if (btnFinalizar) {
     btnFinalizar.addEventListener('click', async () => {
 
-        if (!confirm('Deseja confirmar seu pedido?')) {
+        const confirmado = await mostrarConfirmacao('Finalizar seu pedido?', 'Seu pedido será registrado para retirada e pagamento no estabelecimento.', 'Confirmar pedido');
+
+        if (!confirmado) {
             return;
         }
 
@@ -365,5 +381,111 @@ if (btnFinalizar) {
 
             btnFinalizar.disabled = false;
         }
+    });
+}
+
+let tempoToast;
+
+function mostrarToast(titulo, mensagem, tipo = 'sucesso') {
+    const toast = document.getElementById('toast');
+    const toastTitulo = document.getElementById('toast_titulo');
+    const toastMensagem = document.getElementById('toast_mensagem');
+    const toastIcone = document.getElementById('toast_icone');
+
+    if (!toast) {
+        return;
+    }
+
+    clearTimeout(tempoToast);
+    toast.classList.remove('visivel', 'sucesso', 'erro');
+    toastTitulo.textContent = titulo;
+    toastMensagem.textContent = mensagem;
+    toastIcone.textContent = tipo === 'sucesso' ? '✓' : '!';
+    toast.classList.add(tipo);
+
+    void toast.offsetWidth;
+    toast.classList.add('visivel');
+
+    tempoToast = setTimeout(() => {
+        fecharToast();
+    }, 4000);
+}
+
+function fecharToast() {
+    const toast = document.getElementById('toast');
+    clearTimeout(tempoToast);
+
+    if (toast) {
+        toast.classList.remove('visivel');
+    }
+}
+
+const btnFecharToast = document.getElementById('toast_fechar');
+
+if (btnFecharToast) {
+    btnFecharToast.addEventListener('click', fecharToast);
+}
+
+function mostrarConfirmacao(
+    titulo,
+    mensagem,
+    textoBotao = 'Confirmar'
+) {
+    return new Promise(resolve => {
+        const modal = document.getElementById(
+            'modal_confirmacao'
+        );
+
+        const btnAceitar = document.getElementById(
+            'confirmacao_aceitar'
+        );
+
+        const btnCancelar = document.getElementById(
+            'confirmacao_cancelar'
+        );
+
+        const btnFechar = document.getElementById(
+            'confirmacao_fechar'
+        );
+
+        document.getElementById(
+            'confirmacao_titulo'
+        ).textContent = titulo;
+
+        document.getElementById(
+            'confirmacao_mensagem'
+        ).textContent = mensagem;
+
+        btnAceitar.textContent = textoBotao;
+
+        function finalizarConfirmacao(resultado) {
+            btnAceitar.onclick = null;
+            btnCancelar.onclick = null;
+            btnFechar.onclick = null;
+            modal.oncancel = null;
+            modal.close();
+
+            resolve(resultado);
+        }
+
+        btnAceitar.onclick = () => {
+            finalizarConfirmacao(true);
+        };
+
+        btnCancelar.onclick = () => {
+            finalizarConfirmacao(false);
+        };
+
+        btnFechar.onclick = () => {
+            finalizarConfirmacao(false);
+        };
+
+        modal.oncancel = event => {
+            event.preventDefault();
+            finalizarConfirmacao(false);
+        };
+
+        modal.showModal();
+        btnCancelar.focus();
     });
 }

@@ -135,7 +135,7 @@ $variacoes = $stmtVariacao->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </section>
 
-        <dialog class="modal_cafe" id="modal_cafe">
+        <dialog id="modal_confirmacao" aria-labelledby="confirmacao_titulo" aria-describedby="confirmacao_mensagem">
             <div id="conteudo_modal_cafe"></div>
         </dialog>
     </main>

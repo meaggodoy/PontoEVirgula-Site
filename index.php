@@ -30,20 +30,20 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <h1 class="fonte_titulo hero">Uma pausa antes do <span>próximo capítulo.</span></h1>
                 <p>Livros escolhidos com afeto, café passado sem pressa e um lugar para deixar o mundo lá fora por algumas páginas.</p>
                 <div class="section_article_buttons">
-                    <button class="button primary">
-                        <p>Conheça nossa curadoria</p>
+                    <a href="#curadoria" class="button primary">
+                        Conheça nossa curadoria
                         <span>→</span>
-                    </button>
-                    <button class="button secondary">
-                        <p>Planeje sua visita</p>
-                    </button>
+                    </a>
+                    <a href="#visita" class="button secondary">
+                        Planeje sua visita
+                    </a>
                 </div>
             </article>
             <img src="assets/img/pontovirgulahero.jfif" alt="">
         </section>
 
         <!--Leituras recomendadas-->
-        <section class="section_livro">
+        <section class="section_livro" id="curadoria">
             <div class="section_livro_header">
                 <p class="section_tag">Escolhas da casa</p>
                 <h1 class="fonte_titulo hero">Livros para ler sem pressa</h1>
@@ -99,11 +99,12 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <p>Bolos e quitutes</p>
                     </div>
                 </div>
-                <div class="secction_article_buttons">
-                    <button class="button primary">
-                        <p>Conheça o cardápio</p>
+                <div class="section_article_buttons">
+                    <a href="/PontoEVirgula-Site/pages/cafeteria.php"
+                    class="button primary">
+                        Conheça o cardápio
                         <span>→</span>
-                    </button>
+                    </a>
                 </div>
             </article>
         </section>
@@ -121,9 +122,11 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <h2 class="fonte_titulo">Mais que uma livraria, um lugar para pertencer</h2>
                 <p>A Ponto;Vírgula nasceu do desejo de criar uma pausa na cidade. Um endereço onde livros não são apenas vendidos, mas conversados; onde o café convida a ficar e cada pessoa pode encontrar seu próprio canto.</p>
                 <p>Somos independentes, curiosos e apaixonados pelas histórias que aproximam pessoas</p>
-                <div class="secction_article_buttons">
-                    <button class="button secondary">
-                        <p>Conheça nossa história</p>
+                <div class="section_article_buttons">
+                    <button type="button"
+                            class="button secondary"
+                            disabled>
+                        Conheça nossa história
                         <span>→</span>
                     </button>
                 </div>
@@ -132,12 +135,13 @@ $livros = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <!--Cartas-->
         <section class="section_carta">
+            <p class="section_tag">Em breve</p>
             <h2 class="fonte_titulo">Cartas da Ponto;Vírgula</h2>
             <p>Recomendação de leitura, novidades da casa e convites para os nossos encontros direto na sua caixa de entrada.</p>
 
             <form action="" class="section_form carta">
-                <input class="input_form" type="email" id="email_carta" name="email_carta" placeholder="Digite aqui seu e-mail">
-                <button class="button quaternary">Quero receber</button>
+                <input class="input_form" type="email" id="email_carta" name="email_carta" placeholder="Digite aqui seu e-mail" disabled>
+                <button class="button quaternary" disabled>Quero receber</button>
             </form>
         </section>
     </main>
